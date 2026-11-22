@@ -1,6 +1,6 @@
 cask "atelier" do
-  version "0.0.1,20260924190231"
-  sha256 "d65cadc3160b77e519d61f34e05878b3b0ac1454d3b2967f5a95d77f05186f6c"
+  version "0.0.2,20261122024344"
+  sha256 "52954cc8b558ed09f8e1e9370df7736c9d0f0db89bc99c06f107f79431602a66"
 
   url "https://github.com/jeremytondo/atelier-next/releases/download/v#{version.csv.first}/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
   name "Atelier"
@@ -12,11 +12,11 @@ cask "atelier" do
   depends_on macos: :golden_gate
 
   app "Atelier.app"
-  binary "#{appdir}/Atelier.app/Contents/Helpers/atelier"
+  binary "#{appdir}/Atelier.app/Contents/Helpers/atelier-mac"
 
   postflight_steps do
     run "/usr/bin/xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Atelier.app/Contents/Helpers/atelier"]
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Atelier.app/Contents/Helpers/atelier-mac"]
   end
 
   # On an upgrade Homebrew quits a running Atelier with this and opens the new
@@ -30,8 +30,8 @@ cask "atelier" do
   caveats <<~EOS
     Stable releases keep their versioned downloads.
     Your configuration and the window lists are kept through upgrades, channel
-    changes, and uninstalling; `atelier config open` opens the configuration.
-    Run `atelier doctor` after an upgrade. If Homebrew could not quit Atelier,
-    it says the old build is still running, and `atelier restart` puts that right.
+    changes, and uninstalling; `atelier-mac config open` opens the configuration.
+    Run `atelier-mac doctor` after an upgrade. If Homebrew could not quit Atelier,
+    it says the old build is still running, and `atelier-mac restart` puts that right.
   EOS
 end
