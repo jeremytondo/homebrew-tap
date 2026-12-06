@@ -1,11 +1,11 @@
 cask "atelier@dev" do
-  version "0.0.2,20261121202143"
-  sha256 "6489c09453e736f1393ba2232e04bb4fa139bb8a8127051d6bb8203529320605"
+  version "0.3.0,20261206165437"
+  sha256 "db51073b5568318e62fdaa77d947440491a4b134a10f79ed36d8a5882df42198"
 
-  url "https://github.com/jeremytondo/atelier-next/releases/download/dev/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
+  url "https://github.com/jeremytondo/atelier/releases/download/mac/dev/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
   name "Atelier"
   desc "Keyboard-driven workspace: Desktops, numbered windows, Quick Apps, leader menu"
-  homepage "https://github.com/jeremytondo/atelier-next"
+  homepage "https://github.com/jeremytondo/atelier/tree/main/mac"
 
   conflicts_with cask: "jeremytondo/tap/atelier"
   depends_on arch: :arm64
@@ -13,11 +13,7 @@ cask "atelier@dev" do
 
   app "Atelier.app"
   binary "#{appdir}/Atelier.app/Contents/Helpers/atelier-mac"
-
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Atelier.app/Contents/Helpers/atelier-mac"]
-  end
+  binary "#{appdir}/Atelier.app/Contents/Helpers/atelier"
 
   # On an upgrade Homebrew quits a running Atelier with this and opens the new
   # one afterwards; one that was closed stays closed. Atelier finishes a command
@@ -29,6 +25,9 @@ cask "atelier@dev" do
 
   caveats <<~EOS
     This cask follows the newest development build; each one replaces the last.
+    This cask installs Atelier.app along with the `atelier` and `atelier-mac` commands.
+    Open Atelier once before using `atelier-mac`; until macOS confirms the
+    app's first launch, the command waits.
     Your configuration and the window lists are kept through upgrades, channel
     changes, and uninstalling; `atelier-mac config open` opens the configuration.
     Run `atelier-mac doctor` after an upgrade. If Homebrew could not quit Atelier,
