@@ -1,6 +1,6 @@
 cask "atelier@dev" do
-  version "0.3.0,20261207040724"
-  sha256 "a80549c4abc2f12675453d347d19acaa991ebfe351ddc1a6d009c906cd058640"
+  version "0.3.0,20261208160142"
+  sha256 "84426ad6a4f754ac97774f3f369ed2a41edad0097af0306ace3770c0492e5e5c"
 
   url "https://github.com/jeremytondo/atelier/releases/download/mac/dev/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
   name "Atelier"
@@ -30,9 +30,8 @@ cask "atelier@dev" do
     This cask installs Atelier.app along with the `atelier` and `atelier-mac` commands.
     Open Atelier once before using `atelier-mac`; until macOS confirms the
     app's first launch, the command waits.
-    Atelier runs the Atelier server from inside the app, now and at every
-    login. To reach it from your other machines, run `atelier server install`
-    once, which only points Tailscale Serve at it.
+    Atelier runs the Atelier server from inside the app, now and at every login.
+    Upgrading from a build that used Tailscale Serve? Run `atelier setup` once.
     Your configuration and the window lists are kept through upgrades, channel
     changes, and uninstalling; `atelier-mac config open` opens the configuration.
     Run `atelier-mac doctor` after an upgrade. If Homebrew could not quit Atelier,
