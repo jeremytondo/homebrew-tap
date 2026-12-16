@@ -1,6 +1,6 @@
 cask "atelier@dev" do
-  version "0.3.1,384"
-  sha256 "4e6c3e2d113447cb80dbf19490b6bdc61133fee9293df112bc4ecbb9e7f87980"
+  version "0.3.1,390"
+  sha256 "9e2823076609f176f01df8ddfaaf1312583af3feecdd572b2b8a61cd4f1e2787"
 
   url "https://github.com/jeremytondo/atelier/releases/download/mac/dev/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
   name "Atelier"
@@ -17,7 +17,7 @@ cask "atelier@dev" do
   # On an upgrade or an uninstall Homebrew takes the app's server out of
   # launchd, then quits a running Atelier, which finishes a command in progress
   # first; on an upgrade it opens the new one afterwards, which loads the new
-  # server. See "On a Mac with Atelier.app" in docs/setup.md.
+  # server. See mac/README.md.
   uninstall launchctl: "dev.atelier.server",
             quit:      "com.elevenideas.Atelier"
 
