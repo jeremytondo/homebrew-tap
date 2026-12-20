@@ -1,6 +1,6 @@
 cask "atelier@dev" do
-  version "0.3.1,466"
-  sha256 "524096524b21b9e0f13b6c11e3a8bc348db7754e8c3075a11ba45e9657392486"
+  version "0.3.1,478"
+  sha256 "dff4bd20899f704c3c4dc16f7ab89962cc968555a5865a1530e43c2561901722"
 
   url "https://github.com/jeremytondo/atelier/releases/download/mac/dev/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
   name "Atelier"
