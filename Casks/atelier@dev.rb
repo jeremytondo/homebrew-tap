@@ -1,10 +1,10 @@
 cask "atelier@dev" do
-  version "0.3.1,574"
-  sha256 "44bfcb57f5ee5336c6481ca6ed71c6ca35b416b3137381e25ba662cc803e6285"
+  version "0.3.1,587"
+  sha256 "e920adf2c7e8680cd5aaf2cdc2c20f221199cac751614769c55c2416bce2a83f"
 
   url "https://github.com/jeremytondo/atelier/releases/download/mac/dev/Atelier-#{version.csv.first}-#{version.csv.second}.zip"
   name "Atelier"
-  desc "Keyboard-driven workspace: Desktops, numbered windows, Quick Apps, leader menu"
+  desc "Keyboard-driven workspace: Desktops, numbered windows, leader menu"
   homepage "https://github.com/jeremytondo/atelier/tree/main/mac"
 
   conflicts_with cask: "jeremytondo/tap/atelier"
